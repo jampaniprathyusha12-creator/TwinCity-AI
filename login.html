@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TwinCity AI | Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #101c35, #176b87);
+            padding: 20px;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 410px;
+            padding: 35px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 12px 35px #0004;
+        }
+
+        h1 {
+            text-align: center;
+            color: #123b59;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687789;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #26384a;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 23px;
+            border: none;
+            border-radius: 8px;
+            background: #087eaa;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #066487;
+        }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 20px;
+            color: #526273;
+        }
+
+        a {
+            color: #087eaa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <h1>TwinCity AI</h1>
+        <p class="subtitle">Smart City Digital Twin Simulator</p>
+
+        <form id="loginForm">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="Enter your email">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="Enter your password">
+
+            <button type="submit" id="loginButton">Login</button>
+        </form>
+
+        <p id="message"></p>
+
+        <p class="register">
+            Don't have an account?
+            <a href="register.html">Register</a>
+        </p>
+    </div>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000/api";
+
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const message = document.getElementById("message");
+            const button = document.getElementById("loginButton");
+
+            button.disabled = true;
+            button.textContent = "Logging in...";
+            message.textContent = "";
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: document.getElementById("email").value.trim(),
+                        password: document.getElementById("password").value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.detail || "Login failed.");
+                }
+
+                try {
+                    sessionStorage.setItem("access_token", data.access_token);
+                    sessionStorage.setItem("refresh_token", data.refresh_token);
+                    sessionStorage.setItem("user", JSON.stringify(data.user));
+
+                    if (!sessionStorage.getItem("access_token")) {
+                        throw new Error("Unable to save login session.");
+                    }
+
+                    message.style.color = "green";
+                    message.textContent = "Login successful! Redirecting...";
+
+                    window.location.replace("index.html");
+
+                } catch (storageError) {
+                    message.style.color = "red";
+                    message.textContent = "Session storage error: " + storageError.message;
+                }
+            } catch (error) {
+                message.style.color = "red";
+                message.textContent = error.message;
+            } finally {
+                button.disabled = false;
+                button.textContent = "Login";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

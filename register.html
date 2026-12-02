@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TwinCity AI | Register</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #101c35, #176b87);
+            padding: 20px;
+        }
+
+        .register-box {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 12px 35px #0004;
+        }
+
+        h1 {
+            text-align: center;
+            color: #123b59;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #687789;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+            color: #26384a;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccd5df;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 23px;
+            border: none;
+            border-radius: 8px;
+            background: #087eaa;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #066487;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .login {
+            text-align: center;
+            margin-top: 20px;
+            color: #526273;
+        }
+
+        a {
+            color: #087eaa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-box">
+        <h1>TwinCity AI</h1>
+        <p class="subtitle">Create Your Account</p>
+
+        <form id="registerForm">
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Minimum 8 characters" minlength="8" required>
+
+            <button type="submit" id="registerButton">
+                Create Account
+            </button>
+
+        </form>
+
+        <p id="message"></p>
+
+        <p class="login">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+    </div>
+
+    <script>
+        const API_BASE = "http://127.0.0.1:8000/api";
+
+        document.getElementById("registerForm")
+            .addEventListener("submit", async (event) => {
+
+                event.preventDefault();
+
+                const message = document.getElementById("message");
+                const button = document.getElementById("registerButton");
+
+                button.disabled = true;
+                button.textContent = "Creating Account...";
+                message.textContent = "";
+
+                try {
+                    const response = await fetch(
+                        `${API_BASE}/auth/register`,
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                full_name: document.getElementById("fullName").value.trim(),
+                                email: document.getElementById("email").value.trim(),
+                                password: document.getElementById("password").value
+                            })
+                        }
+                    );
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.detail || "Registration failed.");
+                    }
+
+                    message.style.color = "green";
+                    message.textContent = data.message + " Redirecting to login...";
+
+                    document.getElementById("registerForm").reset();
+
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 2500);
+
+                } catch (error) {
+                    message.style.color = "red";
+                    message.textContent = error.message;
+
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Create Account";
+                }
+            });
+    </script>
+
+</body>
+
+</html>

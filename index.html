@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <script>
+        const accessToken = sessionStorage.getItem("access_token");
+        const loggedInUser = sessionStorage.getItem("user");
+
+        if (!accessToken || !loggedInUser) {
+            window.location.replace("login.html");
+        }
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TwinCity AI | Smart City Digital Twin Simulator</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="building-2"></i>
+                </div>
+
+                <div>
+                    <h1>TwinCity AI</h1>
+                    <p>Smart City Digital Twin Simulator</p>
+                </div>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="top-navigation">
+
+                <button class="nav-button active" data-page="dashboard">
+                    <i data-lucide="house"></i>
+                    Dashboard
+                </button>
+
+                <button class="nav-button" data-page="simulation">
+                    <i data-lucide="workflow"></i>
+                    Simulation
+                </button>
+
+                <button class="nav-button" data-page="analytics">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    Analytics
+                </button>
+
+                <button class="nav-button" data-page="predictions">
+                    <i data-lucide="brain"></i>
+                    Predictions
+                </button>
+
+                <button class="nav-button" data-page="settings">
+                    <i data-lucide="settings"></i>
+                    Settings
+                </button>
+
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+            <div class="top-actions">
+
+                <button id="themeToggle" aria-label="Toggle theme">
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button id="notificationButton" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                </button>
+
+                <div class="profile">JP</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CITY ALERTS -->
+        <section class="alerts-panel panel">
+
+            <div class="alerts-header">
+                <h2>City Alerts</h2>
+                <span id="alert-count">0 Alerts</span>
+            </div>
+
+            <div id="city-alerts-container">
+                <p class="alerts-loading">Loading city alerts...</p>
+            </div>
+
+        </section>
+
+
+        <!-- AI PREDICTIONS -->
+        <section class="ai-predictions-section panel">
+
+            <div class="section-header">
+                <h2>AI City Predictions</h2>
+                <span class="prediction-badge">LIVE FORECAST</span>
+            </div>
+
+            <p class="prediction-subtitle">
+                AI-powered predictions for the next 30 minutes
+            </p>
+
+            <div id="ai-predictions-container" class="predictions-grid">
+
+                <div class="prediction-loading">
+                    Loading AI predictions...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-layout">
+
+            <!-- SIDEBAR -->
+            <aside class="sidebar">
+
+                <button class="side-link active">
+                    <i data-lucide="layout-dashboard"></i>
+                    Overview
+                </button>
+
+                <button class="side-link">
+                    <i data-lucide="car-front"></i>
+                    Traffic
+                </button>
+
+                <button class="side-link">
+                    <i data-lucide="zap"></i>
+                    Energy
+                </button>
+
+                <button class="side-link">
+                    <i data-lucide="leaf"></i>
+                    Environment
+                </button>
+
+                <button class="side-link">
+                    <i data-lucide="triangle-alert"></i>
+                    Emergency
+                </button>
+
+                <button class="side-link">
+                    <i data-lucide="file-text"></i>
+                    Reports
+                </button>
+
+            </aside>
+
+
+            <!-- CITY VISUALIZATION -->
+            <section class="city-view">
+
+                <div class="city-overlay">
+
+                    <div class="city-location">
+                        <span class="live-dot"></span>
+                        CITY DIGITAL TWIN · LIVE SIMULATION
+                    </div>
+
+                    <div class="city-marker marker-one">
+                        DOWNTOWN
+                    </div>
+
+                    <div class="city-marker marker-two">
+                        BUSINESS DISTRICT
+                    </div>
+
+                    <div class="city-marker marker-three">
+                        RESIDENTIAL AREA
+                    </div>
+
+                </div>
+
+
+                <!-- TRAFFIC -->
+                <div class="floating-stat traffic-float">
+
+                    <i data-lucide="car-front"></i>
+
+                    <div>
+                        <small>Traffic Flow</small>
+                        <strong id="trafficStatus" class="good">Smooth</strong>
+                        <span id="trafficChange">Live</span>
+                    </div>
+
+                </div>
+
+
+                <!-- ENERGY -->
+                <div class="floating-stat energy-float">
+
+                    <i data-lucide="zap"></i>
+
+                    <div>
+                        <small>Energy Demand</small>
+                        <strong id="energyFloat">74%</strong>
+                        <span class="good">Live monitoring</span>
+                    </div>
+
+                </div>
+
+
+                <!-- AIR -->
+                <div class="floating-stat air-float">
+
+                    <i data-lucide="leaf"></i>
+
+                    <div>
+                        <small>Air Quality</small>
+                        <strong id="airFloatStatus" class="good">Good</strong>
+                        <span id="airFloatValue">48 AQI</span>
+                    </div>
+
+                </div>
+
+
+                <!-- ALERT -->
+                <div class="floating-stat alert-float">
+
+                    <i data-lucide="alert-triangle"></i>
+
+                    <div>
+                        <small>Alert</small>
+                        <strong id="floatingAlertTitle">Monitoring</strong>
+                        <span id="floatingAlertLocation">Citywide</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- LEFT PANELS -->
+            <section class="left-panels">
+
+                <!-- CITY HEALTH -->
+                <article class="panel health-panel">
+
+                    <h3>City Health Score</h3>
+
+                    <div class="health-content">
+
+                        <div class="health-ring">
+                            <span id="cityHealthScore">82%</span>
+                        </div>
+
+                        <div>
+
+                            <strong class="good" id="healthChange">
+                                Live
+                            </strong>
+
+                            <p>Current city status</p>
+
+                            <span class="good" id="healthStatus">
+                                ● Monitoring
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CITY STATS -->
+                <article class="panel stats-panel">
+
+                    <h3>Live City Stats</h3>
+
+                    <div class="stat-row">
+                        <i data-lucide="car-front"></i>
+                        <span>Vehicles on Roads</span>
+                        <b id="vehiclesCount">48,320</b>
+                        <em>Live</em>
+                    </div>
+
+                    <div class="stat-row">
+                        <i data-lucide="zap"></i>
+                        <span>Energy Usage</span>
+                        <b id="energyUsage">74%</b>
+                        <em>Live</em>
+                    </div>
+
+                    <div class="stat-row">
+                        <i data-lucide="users"></i>
+                        <span>Population Flow</span>
+                        <b id="populationFlow">72%</b>
+                        <em>Live</em>
+                    </div>
+
+                    <div class="stat-row">
+                        <i data-lucide="leaf"></i>
+                        <span>Air Quality</span>
+                        <b id="airQuality">48</b>
+                        <em id="airQualityStatus">Monitoring</em>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- RIGHT PANELS -->
+            <section class="right-panels">
+
+                <!-- TRAFFIC CHART -->
+                <article class="panel chart-panel">
+
+                    <h3>Traffic Flow Analysis</h3>
+
+                    <canvas id="trafficChart"></canvas>
+
+                </article>
+
+
+                <!-- ENERGY CHART -->
+                <article class="panel chart-panel">
+
+                    <h3>Energy Consumption</h3>
+
+                    <canvas id="energyChart"></canvas>
+
+                </article>
+
+
+                <!-- ENVIRONMENT -->
+                <article class="panel environment-panel">
+
+                    <h3>
+                        <i data-lucide="leaf"></i>
+                        Environmental Index
+                    </h3>
+
+                    <div class="environment-content">
+
+                        <div class="environment-score">
+                            <span id="environmentScore">48</span>
+                            <small>AQI</small>
+                        </div>
+
+                        <div>
+
+                            <p>Temperature <b id="temperature">28°C</b></p>
+
+                            <p>Humidity <b id="humidity">72%</b></p>
+
+                            <p>Wind Speed <b id="windSpeed">12 km/h</b></p>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+        </main>
+
+
+        <!-- HISTORICAL ANALYTICS -->
+        <section class="analytics-live panel">
+
+            <h3>Historical City Analytics</h3>
+
+            <div class="analytics-summary">
+
+                <div class="analytics-card">
+                    <span>Total Records</span>
+                    <strong id="analyticsRecords">0</strong>
+                </div>
+
+                <div class="analytics-card">
+                    <span>Average Congestion</span>
+                    <strong id="averageCongestion">--%</strong>
+                </div>
+
+                <div class="analytics-card">
+                    <span>Average Energy</span>
+                    <strong id="averageEnergy">--%</strong>
+                </div>
+
+                <div class="analytics-card">
+                    <span>Average City Health</span>
+                    <strong id="averageHealth">--%</strong>
+                </div>
+
+            </div>
+
+            <p id="analyticsStatus">
+                Waiting for analytics data...
+            </p>
+
+        </section>
+
+
+        <!-- NEW: ML MODEL PERFORMANCE -->
+        <section class="panel ml-performance-panel" style="margin-top: 24px; padding: 24px;">
+
+            <div style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        ">
+
+                <div>
+                    <h2 style="margin-bottom: 6px;">
+                        <i data-lucide="brain-circuit"></i>
+                        Machine Learning Model Performance
+                    </h2>
+
+                    <p style="opacity: 0.7; margin: 0;">
+                        Traffic prediction model evaluation
+                    </p>
+                </div>
+
+                <span style="
+                background: rgba(34,197,94,0.12);
+                color: #16a34a;
+                padding: 8px 14px;
+                border-radius: 20px;
+                font-size: 12px;
+                font-weight: 700;
+            ">
+                    MODEL TRAINED
+                </span>
+
+            </div>
+
+
+            <div style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+        ">
+
+                <div class="analytics-card">
+                    <span>Algorithm</span>
+                    <strong style="font-size: 17px;">
+                        Random Forest
+                    </strong>
+                    <small>Regression Model</small>
+                </div>
+
+
+                <div class="analytics-card">
+                    <span>R² Score</span>
+                    <strong style="color: #16a34a;">
+                        0.95
+                    </strong>
+                    <small>95% variance explained</small>
+                </div>
+
+
+                <div class="analytics-card">
+                    <span>Mean Absolute Error</span>
+                    <strong>158.68</strong>
+                    <small>Traffic volume units</small>
+                </div>
+
+
+                <div class="analytics-card">
+                    <span>Input Features</span>
+                    <strong>13</strong>
+                    <small>12 numeric + 1 categorical</small>
+                </div>
+
+            </div>
+
+
+            <div style="
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: rgba(100,150,200,0.08);
+        ">
+
+                <h3 style="margin-bottom: 12px;">
+                    Model Configuration
+                </h3>
+
+                <div style="
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 12px;
+                font-size: 14px;
+            ">
+
+                    <p>
+                        <strong>Estimators:</strong> 150
+                    </p>
+
+                    <p>
+                        <strong>Maximum Depth:</strong> 14
+                    </p>
+
+                    <p>
+                        <strong>Training Split:</strong> 80%
+                    </p>
+
+                    <p>
+                        <strong>Testing Split:</strong> 20%
+                    </p>
+
+                    <p>
+                        <strong>Preprocessing:</strong> OneHotEncoder
+                    </p>
+
+                    <p>
+                        <strong>Model File:</strong> traffic_model.pkl
+                    </p>
+
+                </div>
+
+            </div>
+
+            <p style="
+            margin-top: 16px;
+            font-size: 12px;
+            opacity: 0.65;
+        ">
+                Evaluation metrics are from the trained model's
+                80/20 train-test evaluation. They are not live metrics.
+            </p>
+
+        </section>
+
+
+        <!-- BOTTOM DASHBOARD -->
+        <section class="bottom-grid">
+
+            <!-- SIMULATION CONTROLS -->
+            <article class="panel simulation-panel">
+
+                <h3>Simulation Controls</h3>
+
+                <div class="simulation-buttons">
+
+                    <button id="playSimulation" aria-label="Play simulation">
+                        <i data-lucide="play"></i>
+                    </button>
+
+                    <button id="pauseSimulation" aria-label="Pause simulation">
+                        <i data-lucide="pause"></i>
+                    </button>
+
+                    <button id="stopSimulation" aria-label="Stop simulation">
+                        <i data-lucide="square"></i>
+                    </button>
+
+                </div>
+
+                <label for="scenario">Scenario:</label>
+
+                <select id="scenario">
+                    <option value="normal">Normal Traffic</option>
+                    <option value="rush">Rush Hour</option>
+                    <option value="event">Major City Event</option>
+                    <option value="emergency">Emergency Situation</option>
+                </select>
+
+                <button class="run-button" id="runSimulation">
+                    <i data-lucide="zap"></i>
+                    Run Simulation
+                </button>
+
+                <p id="simulationStatus">
+                    Simulation ready
+                </p>
+
+            </article>
+
+
+            <!-- CITY ZONES -->
+            <article class="panel zones-panel">
+
+                <h3>City Zones</h3>
+
+                <div class="zone-content">
+
+                    <div class="zone-map" id="zoneMap"></div>
+
+                    <div class="zone-legend">
+
+                        <p><span class="zone-dot low"></span> Low</p>
+                        <p><span class="zone-dot moderate"></span> Moderate</p>
+                        <p><span class="zone-dot high"></span> High</p>
+                        <p><span class="zone-dot critical"></span> Critical</p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PREDICTED CONGESTION -->
+            <article class="panel congestion-panel">
+
+                <h3>Predicted Congestion</h3>
+
+                <div class="congestion-content">
+
+                    <div class="congestion-ring" id="congestionRing">
+                        68%
+                    </div>
+
+                    <p>
+                        Downtown<br>
+                        <span>(Next 30 Minutes)</span>
+                    </p>
+
+                </div>
+
+                <div class="congestion-bars" id="congestionBars">
+
+                    <span style="height:20%"></span>
+                    <span style="height:35%"></span>
+                    <span style="height:45%"></span>
+                    <span style="height:58%"></span>
+                    <span style="height:70%"></span>
+                    <span style="height:85%"></span>
+
+                </div>
+
+            </article>
+
+
+            <!-- EMERGENCY PANEL -->
+            <article class="panel emergency-panel">
+
+                <h3>
+                    <i data-lucide="alert-triangle"></i>
+                    Emergency Alert
+                </h3>
+
+                <div class="emergency-content">
+
+                    <div id="emergencyAlertContent">
+
+                        <strong id="alertTitle">Monitoring City</strong>
+
+                        <p id="alertLocation">Citywide</p>
+
+                        <span id="alertSeverity">Normal</span>
+
+                        <button id="viewAlert">
+                            View Details
+                        </button>
+
+                    </div>
+
+                    <div class="emergency-image"></div>
+
+                </div>
+
+            </article>
+
+
+            <!-- QUICK INSIGHTS -->
+            <article class="panel insights-panel">
+
+                <h3>
+                    <i data-lucide="lightbulb"></i>
+                    Quick Insights
+                </h3>
+
+                <div id="quickInsights">
+
+                    <p>🟢 City simulation is running</p>
+                    <p>🟢 Monitoring traffic and energy</p>
+                    <p>🟢 Environmental monitoring active</p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+    <script>
+        if (window.lucide) {
+            lucide.createIcons();
+        }
+    </script>
+
+    <button id="logoutButton" onclick="logoutUser()" style="
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: 99999;
+    padding: 12px 20px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+">
+        <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+
+    <script>
+        document.getElementById("logoutButton").addEventListener("click", () => {
+            sessionStorage.removeItem("access_token");
+            sessionStorage.removeItem("refresh_token");
+            sessionStorage.removeItem("user");
+
+            window.location.replace("login.html");
+        });
+    </script>
+
+
+</body>
+
+</html>

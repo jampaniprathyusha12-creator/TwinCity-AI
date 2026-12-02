@@ -1,0 +1,27 @@
+
+TWINCITY AI - MACHINE LEARNING MODEL EVALUATION
+
+Algorithm: Random Forest Regressor
+
+Model Configuration:
+- Number of Estimators: 150
+- Maximum Depth: 14
+- Random State: 42
+
+Dataset Split:
+- Training Data: 80%
+- Testing Data: 20%
+
+Evaluation Metrics:
+- Mean Absolute Error (MAE): 158.68
+- R2 Score: 0.95
+
+Preprocessing:
+- OneHotEncoder for weather_main
+- Numeric feature passthrough
+
+Total Input Features: 13
+
+Model File: traffic_model.pkl
+
+Status: Successfully Trained and Evaluated

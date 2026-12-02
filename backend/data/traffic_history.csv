@@ -1,0 +1,31 @@
+timestamp,zone,traffic_density,vehicle_count,average_speed,weather,incident_count
+2026-01-01 08:00,Downtown,85,950,18,Clear,2
+2026-01-01 09:00,Downtown,92,1200,12,Clear,3
+2026-01-01 10:00,Downtown,75,850,25,Clear,1
+2026-01-01 08:00,North Zone,55,500,35,Clear,0
+2026-01-01 09:00,North Zone,68,700,28,Clear,1
+2026-01-01 10:00,North Zone,48,420,42,Clear,0
+2026-01-01 08:00,South Zone,70,750,22,Rain,2
+2026-01-01 09:00,South Zone,88,1050,14,Rain,4
+2026-01-01 10:00,South Zone,65,650,30,Rain,1
+2026-01-01 08:00,East Zone,40,350,45,Clear,0
+2026-01-01 09:00,East Zone,58,600,33,Clear,1
+2026-01-01 10:00,East Zone,35,300,50,Clear,0
+2026-01-01 08:00,West Zone,62,650,30,Cloudy,1
+2026-01-01 09:00,West Zone,78,900,20,Cloudy,2
+2026-01-01 10:00,West Zone,50,480,38,Cloudy,0
+2026-01-02 08:00,Downtown,90,1100,15,Clear,3
+2026-01-02 09:00,Downtown,95,1350,10,Clear,4
+2026-01-02 10:00,Downtown,72,800,27,Clear,1
+2026-01-02 08:00,North Zone,60,580,32,Rain,1
+2026-01-02 09:00,North Zone,80,880,19,Rain,3
+2026-01-02 10:00,North Zone,52,460,38,Rain,0
+2026-01-02 08:00,South Zone,78,850,20,Clear,2
+2026-01-02 09:00,South Zone,90,1150,12,Clear,4
+2026-01-02 10:00,South Zone,68,700,28,Clear,1
+2026-01-02 08:00,East Zone,45,400,42,Cloudy,0
+2026-01-02 09:00,East Zone,65,680,29,Cloudy,1
+2026-01-02 10:00,East Zone,38,320,48,Cloudy,0
+2026-01-02 08:00,West Zone,68,720,27,Clear,1
+2026-01-02 09:00,West Zone,82,980,18,Clear,3
+2026-01-02 10:00,West Zone,55,520,35,Clear,0
