@@ -4,7 +4,7 @@
    CORRECTED SCRIPT.JS
 ========================================== */
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE = "https://twincity-ai-backend.onrender.com/api";
 
 let trafficChart = null;
 let energyChart = null;
